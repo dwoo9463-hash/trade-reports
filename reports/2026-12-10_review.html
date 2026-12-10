@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<title>2026-12-10 매매 복기 리포트</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<style>
+  :root {
+    color-scheme: light;
+    --surface-1: #fcfcfb;
+    --page: #f9f9f7;
+    --text-primary: #0b0b0b;
+    --text-secondary: #52514e;
+    --text-muted: #898781;
+    --grid: #e1e0d9;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 24px;
+    background: var(--page);
+    color: var(--text-primary);
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    line-height: 1.5;
+  }
+  .wrap { max-width: 1200px; margin: 0 auto; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  .subtitle { color: var(--text-secondary); font-size: 14px; margin-bottom: 20px; }
+  .summary {
+    display: flex; gap: 16px; flex-wrap: wrap;
+    background: var(--surface-1); border: 1px solid var(--grid);
+    border-radius: 10px; padding: 16px 20px; margin-bottom: 20px;
+  }
+  .stat { min-width: 120px; }
+  .stat .label { font-size: 12px; color: var(--text-muted); }
+  .stat .value { font-size: 20px; font-weight: 600; }
+  .analysis {
+    background: var(--surface-1); border: 1px solid var(--grid);
+    border-radius: 10px; padding: 16px 20px; margin-bottom: 20px;
+    font-size: 14px; color: var(--text-secondary);
+  }
+  .good { color: #006300; font-weight: 600; }
+  .bad { color: #b3261e; font-weight: 600; }
+  .muted { color: var(--text-muted); }
+  .small { font-size: 12px; }
+  table.trades {
+    width: 100%; border-collapse: collapse; font-size: 13px;
+    background: var(--surface-1); border: 1px solid var(--grid); border-radius: 10px; overflow: hidden;
+  }
+  table.trades th, table.trades td {
+    text-align: right; padding: 7px 10px; border-bottom: 1px solid var(--grid);
+    font-variant-numeric: tabular-nums;
+  }
+  table.trades th:nth-child(1), table.trades td:nth-child(1),
+  table.trades th:nth-child(2), table.trades td:nth-child(2),
+  table.trades th:nth-child(3), table.trades td:nth-child(3) { text-align: left; }
+  table.trades th { color: var(--text-muted); font-weight: 500; background: var(--page); }
+  .code { font-size: 11px; color: var(--text-muted); font-weight: 400; }
+  .tag { display: inline-block; font-size: 10px; font-weight: 600; padding: 1px 6px; border-radius: 4px; margin-left: 4px; }
+  .tag-carry { background: #fdeeda; color: #93540a; }
+  h2.section { font-size: 16px; margin: 28px 0 12px; }
+  .grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
+  .card { background: var(--surface-1); border: 1px solid var(--grid); border-radius: 10px; padding: 14px 16px 18px; }
+  .card-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; }
+  .card-head h3 { font-size: 15px; margin: 0; }
+  .two-col { display: grid; grid-template-columns: 1.3fr 1fr; gap: 14px; align-items: start; }
+  @media (max-width: 640px) { .two-col { grid-template-columns: 1fr; } }
+  .sigbox { background: var(--page); border: 1px solid var(--grid); border-radius: 8px; padding: 10px 14px; font-size: 13px; }
+  .sigbox ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 3px 14px; }
+  .sig-yes { color: #006300; font-weight: 600; font-size: 12px; }
+  .sig-no { color: var(--text-muted); font-size: 12px; }
+  .sig-na { color: var(--text-muted); font-style: italic; font-size: 12px; }
+  table.mas { width: 100%; border-collapse: collapse; font-size: 12px; }
+  table.mas td { padding: 3px 4px; border-bottom: 1px solid var(--grid); }
+  table.mas td:first-child { color: var(--text-muted); }
+  table.mas td:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+  table.ledger { width: 100%; border-collapse: collapse; font-size: 13px;
+    background: var(--surface-1); border: 1px solid var(--grid); border-radius: 10px; overflow: hidden; }
+  table.ledger th, table.ledger td { padding: 7px 10px; border-bottom: 1px solid var(--grid);
+    text-align: right; font-variant-numeric: tabular-nums; }
+  table.ledger th { color: var(--text-muted); font-weight: 500; background: var(--page); }
+  table.ledger th:nth-child(-n+2), table.ledger td:nth-child(-n+2),
+  table.ledger th:nth-child(6), table.ledger td:nth-child(6) { text-align: left; }
+  table.ledger tr.group td { text-align: left; background: var(--page); padding-top: 12px; }
+  .side-buy { color: #1a5fb4; font-weight: 600; }
+  .side-sell { color: #b3261e; font-weight: 600; }
+  .note { font-size: 12px; color: var(--text-muted); margin-top: 6px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>2026-12-10 매매 복기 리포트</h1>
+  <div class="subtitle">모의투자 · 시각은 KST 기준 · 자동생성</div>
+  <div class="summary">
+    <div class="stat"><div class="label">체결 완료</div><div class="value">11건</div></div>
+    <div class="stat"><div class="label">승/패</div><div class="value">3승 8패</div></div>
+    <div class="stat"><div class="label">평균 수익률</div><div class="value bad">-0.47%</div></div>
+  </div>
+  
+  <h2 class="section">매매 내역 (종목별 매수·매도)</h2>
+  
+  <table class="ledger">
+    <thead><tr><th>구분</th><th>일시(KST)</th><th>수량</th><th>체결가</th><th>금액</th><th>사유</th><th>손익</th></tr></thead>
+    <tbody><tr class='group'><td colspan='7'><b>지니언스</b><span class='code'> 263860</span> · A · <span class='muted'>12-10 진입 · 전량청산 12-10 10:05</span> · 수익률 <span class='bad'>-2.08</span>%</td></tr><tr><td><span class='side-buy'>매수</span></td><td>12-10 09:52</td><td>166주</td><td>72,100</td><td>11,968,600</td><td>신규진입</td><td><span class='muted'>-</span></td></tr><tr><td><span class='side-sell'>매도</span></td><td>12-10 10:05</td><td>166주</td><td>70,600</td><td>11,719,600</td><td>손절선 이탈(전량매도)(진입시 돌파기준가 71,540원)</td><td><span class='bad'>-249,000</span> (<span class='bad'>-2.08</span>%)</td></tr><tr class='group'><td colspan='7'><b>KB금융</b><span class='code'> 105560</span> · A · <span class='muted'>12-10 진입 · 전량청산 12-10 10:45</span> · 수익률 <span class='bad'>-0.52</span>%</td></tr><tr><td><span class='side-buy'>매수</span></td><td>12-10 10:22</td><td>77주</td><td>154,000</td><td>11,858,000</td><td>신규진입</td><td><span class='muted'>-</span></td></tr><tr><td><span class='side-sell'>매도</span></td><td>12-10 10:45</td><td>77주</td><td>153,200</td><td>11,796,400</td><td>손절선 이탈(전량매도)(진입시 돌파기준가 153,760원)</td><td><span class='bad'>-61,600</span> (<span class='bad'>-0.52</span>%)</td></tr><tr class='group'><td colspan='7'><b>하나금융지주</b><span class='code'> 086790</span> · A · <span class='muted'>12-10 진입 · 전량청산 12-10 10:30</span> · 수익률 <span class='bad'>-0.47</span>%</td></tr><tr><td><span class='side-buy'>매수</span></td><td>12-10 10:22</td><td>94주</td><td>126,400</td><td>11,881,600</td><td>신규진입</td><td><span class='muted'>-</span></td></tr><tr><td><span class='side-sell'>매도</span></td><td>12-10 10:30</td><td>94주</td><td>125,800</td><td>11,825,200</td><td>5분봉 20기간선 추세이탈(전량매도)(5분봉 20기간선 125,955원)</td><td><span class='bad'>-56,400</span> (<span class='bad'>-0.47</span>%)</td></tr><tr class='group'><td colspan='7'><b>신한지주</b><span class='code'> 055550</span> · A · <span class='muted'>12-10 진입 · 전량청산 12-10 12:10</span> · 수익률 <span class='good'>+0.44</span>%</td></tr><tr><td><span class='side-buy'>매수</span></td><td>12-10 10:37</td><td>131주</td><td>91,400</td><td>11,973,400</td><td>신규진입</td><td><span class='muted'>-</span></td></tr><tr><td><span class='side-sell'>매도</span></td><td>12-10 12:10</td><td>131주</td><td>91,800</td><td>12,025,800</td><td>5분봉 20기간선 추세이탈(전량매도)(5분봉 20기간선 91,855원)</td><td><span class='good'>+52,400</span> (<span class='good'>+0.44</span>%)</td></tr><tr class='group'><td colspan='7'><b>안랩</b><span class='code'> 053800</span> · A · <span class='muted'>12-10 진입 · 전량청산 12-10 13:45</span> · 수익률 <span class='bad'>-1.49</span>%</td></tr><tr><td><span class='side-buy'>매수</span></td><td>12-10 10:42</td><td>54주</td><td>218,500</td><td>11,799,000</td><td>신규진입</td><td><span class='muted'>-</span></td></tr><tr><td><span class='side-sell'>매도</span></td><td>12-10 11:35</td><td>27주</td><td>213,500</td><td>5,764,500</td><td>5분봉 10기간선 이탈(부분매도)(5분봉 10기간선 213,700원)</td><td><span class='bad'>-135,000</span> (<span class='bad'>-2.29</span>%)</td></tr><tr><td><span class='side-sell'>매도</span></td><td>12-10 13:45</td><td>27주</td><td>217,000</td><td>5,859,000</td><td>5분봉 20기간선 이탈(전량매도)(5분봉 20기간선 218,750원)</td><td><span class='bad'>-40,500</span> (<span class='bad'>-0.69</span>%)</td></tr><tr class='group'><td colspan='7'><b>한미반도체</b><span class='code'> 042700</span> · A · <span class='muted'>12-10 진입 · 전량청산 12-10 12:55</span> · 수익률 <span class='good'>+0.24</span>%</td></tr><tr><td><span class='side-buy'>매수</span></td><td>12-10 11:47</td><td>71주</td><td>168,000</td><td>11,928,000</td><td>신규진입</td><td><span class='muted'>-</span></td></tr><tr><td><span class='side-sell'>매도</span></td><td>12-10 12:55</td><td>71주</td><td>168,400</td><td>11,956,400</td><td>5분봉 20기간선 추세이탈(전량매도)(5분봉 20기간선 168,437원)</td><td><span class='good'>+28,400</span> (<span class='good'>+0.24</span>%)</td></tr><tr class='group'><td colspan='7'><b>HD현대</b><span class='code'> 267250</span> · A · <span class='muted'>12-10 진입 · 전량청산 12-10 12:20</span> · 수익률 <span class='bad'>-0.35</span>%</td></tr><tr><td><span class='side-buy'>매수</span></td><td>12-10 11:47</td><td>76주</td><td>157,800</td><td>11,992,800</td><td>신규진입</td><td><span class='muted'>-</span></td></tr><tr><td><span class='side-sell'>매도</span></td><td>12-10 12:20</td><td>76주</td><td>157,250</td><td>11,951,000</td><td>5분봉 20기간선 추세이탈(전량매도)(5분봉 20기간선 157,307원)</td><td><span class='bad'>-41,800</span> (<span class='bad'>-0.35</span>%)</td></tr><tr class='group'><td colspan='7'><b>하나금융지주</b><span class='code'> 086790</span> · A <span class='tag tag-carry'>재매수</span> · <span class='muted'>12-10 진입 · 전량청산 12-10 12:00</span> · 수익률 <span class='bad'>-0.48</span>%</td></tr><tr><td><span class='side-buy'>매수</span></td><td>12-10 11:52</td><td>95주</td><td>126,300</td><td>11,998,500</td><td>재매수</td><td><span class='muted'>-</span></td></tr><tr><td><span class='side-sell'>매도</span></td><td>12-10 12:00</td><td>95주</td><td>125,700</td><td>11,941,500</td><td>5분봉 20기간선 추세이탈(전량매도)(5분봉 20기간선 125,940원)</td><td><span class='bad'>-57,000</span> (<span class='bad'>-0.48</span>%)</td></tr><tr class='group'><td colspan='7'><b>LS</b><span class='code'> 006260</span> · A · <span class='muted'>12-10 진입 · 전량청산 12-10 12:15</span> · 수익률 <span class='bad'>-0.22</span>%</td></tr><tr><td><span class='side-buy'>매수</span></td><td>12-10 11:57</td><td>52주</td><td>228,500</td><td>11,882,000</td><td>신규진입</td><td><span class='muted'>-</span></td></tr><tr><td><span class='side-sell'>매도</span></td><td>12-10 12:15</td><td>52주</td><td>228,000</td><td>11,856,000</td><td>5분봉 20기간선 추세이탈(전량매도)(5분봉 20기간선 228,075원)</td><td><span class='bad'>-26,000</span> (<span class='bad'>-0.22</span>%)</td></tr><tr class='group'><td colspan='7'><b>LS</b><span class='code'> 006260</span> · A <span class='tag tag-carry'>재매수</span> · <span class='muted'>12-10 진입 · 전량청산 12-10 12:55</span> · 수익률 <span class='bad'>-0.66</span>%</td></tr><tr><td><span class='side-buy'>매수</span></td><td>12-10 12:47</td><td>52주</td><td>228,500</td><td>11,882,000</td><td>재매수</td><td><span class='muted'>-</span></td></tr><tr><td><span class='side-sell'>매도</span></td><td>12-10 12:55</td><td>52주</td><td>227,000</td><td>11,804,000</td><td>손절선 이탈(전량매도)(진입시 돌파기준가 227,282원)</td><td><span class='bad'>-78,000</span> (<span class='bad'>-0.66</span>%)</td></tr><tr class='group'><td colspan='7'><b>HD현대</b><span class='code'> 267250</span> · A <span class='tag tag-carry'>재매수</span> · <span class='muted'>12-10 진입 · 전량청산 12-10 15:15</span> · 수익률 <span class='good'>+0.44</span>%</td></tr><tr><td><span class='side-buy'>매수</span></td><td>12-10 13:52</td><td>75주</td><td>158,400</td><td>11,880,000</td><td>재매수</td><td><span class='muted'>-</span></td></tr><tr><td><span class='side-sell'>매도</span></td><td>12-10 15:15</td><td>75주</td><td>159,100</td><td>11,932,500</td><td>5분봉 20기간선 추세이탈(전량매도)(5분봉 20기간선 159,140원)</td><td><span class='good'>+52,500</span> (<span class='good'>+0.44</span>%)</td></tr></tbody>
+  </table>
+  <div class="note">손익·수익률은 수수료·거래세 미반영(gross). 왕복 약 0.18%(수수료 편도 0.015% + 매도세 0.15%)를 빼고 볼 것.</div>
+  <h2 class="section">종목별 매수 근거 신호 breakdown</h2>
+  <div class="grid">
+    <div class="card">
+      <div class="card-head"><h3>지니언스 <span class="code">263860</span></h3>
+      <span class="muted">매수 09:52 · 매도 10:05</span></div>
+      
+      <table class="trades" style="margin:-2px 0 10px;">
+        <thead><tr><th>구분</th><th>일시</th><th>사유</th><th>단가</th><th>수량</th><th>금액</th></tr></thead>
+        <tbody><tr><td><span class='muted'>매수</span></td><td>12-10 09:52</td><td>신규진입</td><td>72,100</td><td>166</td><td>11,968,600</td></tr><tr><td><span class='bad'>매도</span></td><td>12-10 10:05</td><td>손절선 이탈(전량매도)(진입시 돌파기준가 71,540원)</td><td>70,600</td><td>166</td><td>11,719,600</td></tr></tbody>
+      </table>
+      <div class="two-col">
+        <div class="sigbox"><ul><li class='sig-no'>✘ 전일종가 돌파<span class='muted'>(5분봉)</span>: +0점</li><li class='sig-no'>✘ 시가 돌파<span class='muted'>(5분봉)</span>: +0점</li><li class='sig-yes'>✔ 정배열(5/10/20/50/60/100/200일선)<span class='muted'>(일봉)</span>: +5점</li><li class='sig-yes'>✔ 전고점 돌파(60/120/200일)<span class='muted'>(일봉)</span>: +10점</li><li class='sig-yes'>✔ 역사적(250거래일) 신고가 돌파<span class='muted'>(일봉)</span>: +10점</li><li class='sig-no'>✘ 골든크로스(20→60일선)+거래량2배<span class='muted'>(일봉)</span>: +0점</li><li class='sig-no'>✘ 인접 저항대 근접(감점)<span class='muted'>(주봉/월봉)</span>: +0점</li><li class='sig-no'>✘ 인접 지지대 근접<span class='muted'>(주봉/월봉)</span>: +0점</li><li class='sig-no'>✘ 섹터 방향<span class='muted'>(실시간(사후재계산 불가))</span>: +0점</li><li class='sig-no'>✘ 손익비 가산점<span class='muted'>(일봉+주봉/월봉 종합)</span>: +0점</li><li class='sig-no'>✘ 장기이평선(60/100/200일선) 돌파<span class='muted'>(일봉)</span>: +0점</li><li class='sig-no'>✘ 갭하락 반등 정배열 전환<span class='muted'>(?)</span>: +0점</li></ul>
+        <div class="muted" style="margin-top:8px;">합산 점수: <b>25</b> · 체제: <b>A</b></div></div>
+        <div class="rrbox">
+          <table class="mas">
+            <tr><td>진입가</td><td>72,100</td></tr>
+            <tr><td>손절가</td><td>71,900</td></tr>
+            <tr><td>저항가(사후재계산)</td><td>없음(N/A)</td></tr>
+            <tr><td>손익비</td><td>계산불가</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-head"><h3>KB금융 <span class="code">105560</span></h3>
+      <span class="muted">매수 10:22 · 매도 10:45</span></div>
+      
+      <table class="trades" style="margin:-2px 0 10px;">
+        <thead><tr><th>구분</th><th>일시</th><th>사유</th><th>단가</th><th>수량</th><th>금액</th></tr></thead>
+        <tbody><tr><td><span class='muted'>매수</span></td><td>12-10 10:22</td><td>신규진입</td><td>154,000</td><td>77</td><td>11,858,000</td></tr><tr><td><span class='bad'>매도</span></td><td>12-10 10:45</td><td>손절선 이탈(전량매도)(진입시 돌파기준가 153,760원)</td><td>153,200</td><td>77</td><td>11,796,400</td></tr></tbody>
+      </table>
+      <div class="two-col">
+        <div class="sigbox"><ul><li class='sig-no'>✘ 전일종가 돌파<span class='muted'>(5분봉)</span>: +0점</li><li class='sig-no'>✘ 시가 돌파<span class='muted'>(5분봉)</span>: +0점</li><li class='sig-no'>✘ 정배열(5/10/20/50/60/100/200일선)<span class='muted'>(일봉)</span>: +0점</li><li class='sig-no'>✘ 전고점 돌파(60/120/200일)<span class='muted'>(일봉)</span>: +0점</li><li class='sig-no'>✘ 역사적(250거래일) 신고가 돌파<span class='muted'>(일봉)</span>: +0점</li><li class='sig-no'>✘ 골든크로스(20→60일선)+거래량2배<span class='muted'>(일봉)</span>: +0점</li><li class='sig-yes'>✔ 인접 저항대 근접(감점)<span class='muted'>(주봉/월봉)</span>: -3점</li><li class='sig-no'>✘ 인접 지지대 근접<span class='muted'>(주봉/월봉)</span>: +0점</li><li class='sig-no'>✘ 섹터 방향<span class='muted'>(실시간(사후재계산 불가))</span>: +0점</li><li class='sig-yes'>✔ 손익비 가산점<span class='muted'>(일봉+주봉/월봉 종합)</span>: +10점</li><li class='sig-no'>✘ 장기이평선(60/100/200일선) 돌파<span class='muted'>(일봉)</span>: +0점</li><li class='sig-yes'>✔ 갭하락 반등 정배열 전환<span class='muted'>(?)</span>: +10점</li></ul>
+        <div class="muted" style="margin-top:8px;">합산 점수: <b>17</b> · 체제: <b>A</b></div></div>
+        <div class="rrbox">
+          <table class="mas">
+            <tr><td>진입가</td><td>154,000</td></tr>
+            <tr><td>손절가</td><td>153,760</td></tr>
+            <tr><td>저항가(사후재계산)</td><td>154,800</td></tr>
+            <tr><td>손익비</td><td>3.33배</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-head"><h3>하나금융지주 <span class="code">086790</span></h3>
+      <span class="muted">매수 10:22 · 매도 10:30</span></div>
+      
+      <table class="trades" style="margin:-2px 0 10px;">
+        <thead><tr><th>구분</th><th>일시</th><th>사유</th><th>단가</th><th>수량</th><th>금액</th></tr></thead>
+        <tbody><tr><td><span class='muted'>매수</span></td><td>12-10 10:22</td><td>신규진입</td><td>126,400</td><td>94</td><td>11,881,600</td></tr><tr><td><span class='bad'>매도</span></td><td>12-10 10:30</td><td>5분봉 20기간선 추세이탈(전량매도)(5분봉 20기간선 125,955원)</td><td>125,800</td><td>94</td><td>11,825,200</td></tr></tbody>
+      </table>
+      <div class="two-col">
+        <div class="sigbox"><ul><li class='sig-no'>✘ 전일종가 돌파<span class='muted'>(5분봉)</span>: +0점</li><li class='sig-no'>✘ 시가 돌파<span class='muted'>(5분봉)</span>: +0점</li><li class='sig-no'>✘ 정배열(5/10/20/50/60/100/200일선)<span class='muted'>(일봉)</span>: +0점</li><li class='sig-no'>✘ 전고점 돌파(60/120/200일)<span class='muted'>(일봉)</span>: +0점</li><li class='sig-no'>✘ 역사적(250거래일) 신고가 돌파<span class='muted'>(일봉)</span>: +0점</li><li class='sig-no'>✘ 골든크로스(20→60일선)+거래량2배<span class='muted'>(일봉)</span>: +0점</li><li class='sig-yes'>✔ 인접 저항대 근접(감점)<span class='muted'>(주봉/월봉)</span>: -8점</li><li class='sig-no'>✘ 인접 지지대 근접<span class='muted'>(주봉/월봉)</span>: +0점</li><li class='sig-no'>✘ 섹터 방향<span class='muted'>(실시간(사후재계산 불가))</span>: +0점</li><li class='sig-yes'>✔ 손익비 가산점<span class='muted'>(일봉+주봉/월봉 종합)</span>: +10점</li><li class='sig-no'>✘ 장기이평선(60/100/200일선) 돌파<span class='muted'>(일봉)</span>: +0점</li><li class='sig-yes'>✔ 갭하락 반등 정배열 전환<span class='muted'>(?)</span>: +10점</li></ul>
+        <div class="muted" style="margin-top:8px;">합산 점수: <b>12</b> · 체제: <b>A</b></div></div>
+        <div class="rrbox">
+          <table class="mas">
+            <tr><td>진입가</td><td>126,400</td></tr>
+            <tr><td>손절가</td><td>126,185</td></tr>
+            <tr><td>저항가(사후재계산)</td><td>127,300</td></tr>
+            <tr><td>손익비</td><td>4.19배</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-head"><h3>신한지주 <span class="code">055550</span></h3>
+      <span class="muted">매수 10:37 · 매도 12:10</span></div>
+      
+      <table class="trades" style="margin:-2px 0 10px;">
+        <thead><tr><th>구분</th><th>일시</th><th>사유</th><th>단가</th><th>수량</th><th>금액</th></tr></thead>
+        <tbody><tr><td><span class='muted'>매수</span></td><td>12-10 10:37</td><td>신규진입</td><td>91,400</td><td>131</td><td>11,973,400</td></tr><tr><td><span class='bad'>매도</span></td><td>12-10 12:10</td><td>5분봉 20기간선 추세이탈(전량매도)(5분봉 20기간선 91,855원)</td><td>91,800</td><td>131</td><td>12,025,800</td></tr></tbody>
+      </table>
+      <div class="two-col">
+        <div class="sigbox"><ul><li class='sig-no'>✘ 전일종가 돌파<span class='muted'>(5분봉)</span>: +0점</li><li class='sig-no'>✘ 시가 돌파<span class='muted'>(5분봉)</span>: +0점</li><li class='sig-no'>✘ 정배열(5/10/20/50/60/100/200일선)<span class='muted'>(일봉)</span>: +0점</li><li class='sig-no'>✘ 전고점 돌파(60/120/200일)<span class='muted'>(일봉)</span>: +0점</li><li class='sig-no'>✘ 역사적(250거래일) 신고가 돌파<span class='muted'>(일봉)</span>: +0점</li><li class='sig-no'>✘ 골든크로스(20→60일선)+거래량2배<span class='muted'>(일봉)</span>: +0점</li><li class='sig-yes'>✔ 인접 저항대 근접(감점)<span class='muted'>(주봉/월봉)</span>: -4점</li><li class='sig-yes'>✔ 인접 지지대 근접<span class='muted'>(주봉/월봉)</span>: +6점</li><li class='sig-no'>✘ 섹터 방향<span class='muted'>(실시간(사후재계산 불가))</span>: +0점</li><li class='sig-yes'>✔ 손익비 가산점<span class='muted'>(일봉+주봉/월봉 종합)</span>: +10점</li><li class='sig-no'>✘ 장기이평선(60/100/200일선) 돌파<span class='muted'>(일봉)</span>: +0점</li><li class='sig-yes'>✔ 갭하락 반등 정배열 전환<span class='muted'>(?)</span>: +10점</li></ul>
+        <div class="muted" style="margin-top:8px;">합산 점수: <b>22</b> · 체제: <b>A</b></div></div>
+        <div class="rrbox">
+          <table class="mas">
+            <tr><td>진입가</td><td>91,400</td></tr>
+            <tr><td>손절가</td><td>91,107</td></tr>
+            <tr><td>저항가(사후재계산)</td><td>92,900</td></tr>
+            <tr><td>손익비</td><td>5.12배</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-head"><h3>안랩 <span class="code">053800</span></h3>
+      <span class="muted">매수 10:42 · 매도 13:45</span></div>
+      
+      <table class="trades" style="margin:-2px 0 10px;">
+        <thead><tr><th>구분</th><th>일시</th><th>사유</th><th>단가</th><th>수량</th><th>금액</th></tr></thead>
+        <tbody><tr><td><span class='muted'>매수</span></td><td>12-10 10:42</td><td>신규진입</td><td>218,500</td><td>54</td><td>11,799,000</td></tr><tr><td><span class='bad'>매도</span></td><td>12-10 11:35</td><td>5분봉 10기간선 이탈(부분매도)(5분봉 10기간선 213,700원)</td><td>213,500</td><td>27</td><td>5,764,500</td></tr><tr><td><span class='bad'>매도</span></td><td>12-10 13:45</td><td>5분봉 20기간선 이탈(전량매도)(5분봉 20기간선 218,750원)</td><td>217,000</td><td>27</td><td>5,859,000</td></tr></tbody>
+      </table>
+      <div class="two-col">
+        <div class="sigbox"><ul><li class='sig-no'>✘ 전일종가 돌파<span class='muted'>(5분봉)</span>: +0점</li><li class='sig-no'>✘ 시가 돌파<span class='muted'>(5분봉)</span>: +0점</li><li class='sig-yes'>✔ 정배열(5/10/20/50/60/100/200일선)<span class='muted'>(일봉)</span>: +5점</li><li class='sig-yes'>✔ 전고점 돌파(60/120/200일)<span class='muted'>(일봉)</span>: +10점</li><li class='sig-yes'>✔ 역사적(250거래일) 신고가 돌파<span class='muted'>(일봉)</span>: +10점</li><li class='sig-no'>✘ 골든크로스(20→60일선)+거래량2배<span class='muted'>(일봉)</span>: +0점</li><li class='sig-no'>✘ 인접 저항대 근접(감점)<span class='muted'>(주봉/월봉)</span>: +0점</li><li class='sig-no'>✘ 인접 지지대 근접<span class='muted'>(주봉/월봉)</span>: +0점</li><li class='sig-no'>✘ 섹터 방향<span class='muted'>(실시간(사후재계산 불가))</span>: +0점</li><li class='sig-no'>✘ 손익비 가산점<span class='muted'>(일봉+주봉/월봉 종합)</span>: +0점</li><li class='sig-no'>✘ 장기이평선(60/100/200일선) 돌파<span class='muted'>(일봉)</span>: +0점</li><li class='sig-no'>✘ 갭하락 반등 정배열 전환<span class='muted'>(?)</span>: +0점</li></ul>
+        <div class="muted" style="margin-top:8px;">합산 점수: <b>25</b> · 체제: <b>A</b></div></div>
+        <div class="rrbox">
+          <table class="mas">
+            <tr><td>진입가</td><td>218,500</td></tr>
+            <tr><td>손절가</td><td>208,500</td></tr>
+            <tr><td>저항가(사후재계산)</td><td>없음(N/A)</td></tr>
+            <tr><td>손익비</td><td>계산불가</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-head"><h3>한미반도체 <span class="code">042700</span></h3>
+      <span class="muted">매수 11:47 · 매도 12:55</span></div>
+      
+      <table class="trades" style="margin:-2px 0 10px;">
+        <thead><tr><th>구분</th><th>일시</th><th>사유</th><th>단가</th><th>수량</th><th>금액</th></tr></thead>
+        <tbody><tr><td><span class='muted'>매수</span></td><td>12-10 11:47</td><td>신규진입</td><td>168,000</td><td>71</td><td>11,928,000</td></tr><tr><td><span class='bad'>매도</span></td><td>12-10 12:55</td><td>5분봉 20기간선 추세이탈(전량매도)(5분봉 20기간선 168,437원)</td><td>168,400</td><td>71</td><td>11,956,400</td></tr></tbody>
+      </table>
+      <div class="two-col">
+        <div class="sigbox"><ul><li class='sig-no'>✘ 전일종가 돌파<span class='muted'>(5분봉)</span>: +0점</li><li class='sig-no'>✘ 시가 돌파<span class='muted'>(5분봉)</span>: +0점</li><li class='sig-no'>✘ 정배열(5/10/20/50/60/100/200일선)<span class='muted'>(일봉)</span>: +0점</li><li class='sig-no'>✘ 전고점 돌파(60/120/200일)<span class='muted'>(일봉)</span>: +0점</li><li class='sig-no'>✘ 역사적(250거래일) 신고가 돌파<span class='muted'>(일봉)</span>: +0점</li><li class='sig-no'>✘ 골든크로스(20→60일선)+거래량2배<span class='muted'>(일봉)</span>: +0점</li><li class='sig-yes'>✔ 인접 저항대 근접(감점)<span class='muted'>(주봉/월봉)</span>: -3점</li><li class='sig-yes'>✔ 인접 지지대 근접<span class='muted'>(주봉/월봉)</span>: +4점</li><li class='sig-no'>✘ 섹터 방향<span class='muted'>(실시간(사후재계산 불가))</span>: +0점</li><li class='sig-yes'>✔ 손익비 가산점<span class='muted'>(일봉+주봉/월봉 종합)</span>: +10점</li><li class='sig-no'>✘ 장기이평선(60/100/200일선) 돌파<span class='muted'>(일봉)</span>: +0점</li><li class='sig-yes'>✔ 갭하락 반등 정배열 전환<span class='muted'>(?)</span>: +10점</li></ul>
+        <div class="muted" style="margin-top:8px;">합산 점수: <b>21</b> · 체제: <b>A</b></div></div>
+        <div class="rrbox">
+          <table class="mas">
+            <tr><td>진입가</td><td>168,000</td></tr>
+            <tr><td>손절가</td><td>167,510</td></tr>
+            <tr><td>저항가(사후재계산)</td><td>170,600</td></tr>
+            <tr><td>손익비</td><td>5.31배</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-head"><h3>HD현대 <span class="code">267250</span></h3>
+      <span class="muted">매수 11:47 · 매도 12:20</span></div>
+      
+      <table class="trades" style="margin:-2px 0 10px;">
+        <thead><tr><th>구분</th><th>일시</th><th>사유</th><th>단가</th><th>수량</th><th>금액</th></tr></thead>
+        <tbody><tr><td><span class='muted'>매수</span></td><td>12-10 11:47</td><td>신규진입</td><td>157,800</td><td>76</td><td>11,992,800</td></tr><tr><td><span class='bad'>매도</span></td><td>12-10 12:20</td><td>5분봉 20기간선 추세이탈(전량매도)(5분봉 20기간선 157,307원)</td><td>157,250</td><td>76</td><td>11,951,000</td></tr></tbody>
+      </table>
+      <div class="two-col">
+        <div class="sigbox"><ul><li class='sig-no'>✘ 전일종가 돌파<span class='muted'>(5분봉)</span>: +0점</li><li class='sig-no'>✘ 시가 돌파<span class='muted'>(5분봉)</span>: +0점</li><li class='sig-no'>✘ 정배열(5/10/20/50/60/100/200일선)<span class='muted'>(일봉)</span>: +0점</li><li class='sig-no'>✘ 전고점 돌파(60/120/200일)<span class='muted'>(일봉)</span>: +0점</li><li class='sig-no'>✘ 역사적(250거래일) 신고가 돌파<span class='muted'>(일봉)</span>: +0점</li><li class='sig-no'>✘ 골든크로스(20→60일선)+거래량2배<span class='muted'>(일봉)</span>: +0점</li><li class='sig-yes'>✔ 인접 저항대 근접(감점)<span class='muted'>(주봉/월봉)</span>: -6점</li><li class='sig-no'>✘ 인접 지지대 근접<span class='muted'>(주봉/월봉)</span>: +0점</li><li class='sig-no'>✘ 섹터 방향<span class='muted'>(실시간(사후재계산 불가))</span>: +0점</li><li class='sig-yes'>✔ 손익비 가산점<span class='muted'>(일봉+주봉/월봉 종합)</span>: +9점</li><li class='sig-no'>✘ 장기이평선(60/100/200일선) 돌파<span class='muted'>(일봉)</span>: +0점</li><li class='sig-yes'>✔ 갭하락 반등 정배열 전환<span class='muted'>(?)</span>: +10점</li></ul>
+        <div class="muted" style="margin-top:8px;">합산 점수: <b>13</b> · 체제: <b>A</b></div></div>
+        <div class="rrbox">
+          <table class="mas">
+            <tr><td>진입가</td><td>157,800</td></tr>
+            <tr><td>손절가</td><td>157,020</td></tr>
+            <tr><td>저항가(사후재계산)</td><td>160,000</td></tr>
+            <tr><td>손익비</td><td>2.82배</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-head"><h3>하나금융지주 <span class="code">086790</span></h3>
+      <span class="muted">매수 11:52 · 매도 12:00</span></div>
+      
+      <table class="trades" style="margin:-2px 0 10px;">
+        <thead><tr><th>구분</th><th>일시</th><th>사유</th><th>단가</th><th>수량</th><th>금액</th></tr></thead>
+        <tbody><tr><td><span class='muted'>매수</span></td><td>12-10 11:52</td><td>재매수</td><td>126,300</td><td>95</td><td>11,998,500</td></tr><tr><td><span class='bad'>매도</span></td><td>12-10 12:00</td><td>5분봉 20기간선 추세이탈(전량매도)(5분봉 20기간선 125,940원)</td><td>125,700</td><td>95</td><td>11,941,500</td></tr></tbody>
+      </table>
+      <div class="two-col">
+        <div class="sigbox"><ul><li class='sig-no'>✘ 전일종가 돌파<span class='muted'>(5분봉)</span>: +0점</li><li class='sig-no'>✘ 시가 돌파<span class='muted'>(5분봉)</span>: +0점</li><li class='sig-no'>✘ 정배열(5/10/20/50/60/100/200일선)<span class='muted'>(일봉)</span>: +0점</li><li class='sig-no'>✘ 전고점 돌파(60/120/200일)<span class='muted'>(일봉)</span>: +0점</li><li class='sig-no'>✘ 역사적(250거래일) 신고가 돌파<span class='muted'>(일봉)</span>: +0점</li><li class='sig-no'>✘ 골든크로스(20→60일선)+거래량2배<span class='muted'>(일봉)</span>: +0점</li><li class='sig-yes'>✔ 인접 저항대 근접(감점)<span class='muted'>(주봉/월봉)</span>: -8점</li><li class='sig-no'>✘ 인접 지지대 근접<span class='muted'>(주봉/월봉)</span>: +0점</li><li class='sig-no'>✘ 섹터 방향<span class='muted'>(실시간(사후재계산 불가))</span>: +0점</li><li class='sig-yes'>✔ 손익비 가산점<span class='muted'>(일봉+주봉/월봉 종합)</span>: +10점</li><li class='sig-no'>✘ 장기이평선(60/100/200일선) 돌파<span class='muted'>(일봉)</span>: +0점</li><li class='sig-yes'>✔ 갭하락 반등 정배열 전환<span class='muted'>(?)</span>: +10점</li></ul>
+        <div class="muted" style="margin-top:8px;">합산 점수: <b>12</b> · 체제: <b>A</b></div></div>
+        <div class="rrbox">
+          <table class="mas">
+            <tr><td>진입가</td><td>126,300</td></tr>
+            <tr><td>손절가</td><td>126,035</td></tr>
+            <tr><td>저항가(사후재계산)</td><td>127,300</td></tr>
+            <tr><td>손익비</td><td>3.77배</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-head"><h3>LS <span class="code">006260</span></h3>
+      <span class="muted">매수 11:57 · 매도 12:15</span></div>
+      
+      <table class="trades" style="margin:-2px 0 10px;">
+        <thead><tr><th>구분</th><th>일시</th><th>사유</th><th>단가</th><th>수량</th><th>금액</th></tr></thead>
+        <tbody><tr><td><span class='muted'>매수</span></td><td>12-10 11:57</td><td>신규진입</td><td>228,500</td><td>52</td><td>11,882,000</td></tr><tr><td><span class='bad'>매도</span></td><td>12-10 12:15</td><td>5분봉 20기간선 추세이탈(전량매도)(5분봉 20기간선 228,075원)</td><td>228,000</td><td>52</td><td>11,856,000</td></tr></tbody>
+      </table>
+      <div class="two-col">
+        <div class="sigbox"><ul><li class='sig-no'>✘ 전일종가 돌파<span class='muted'>(5분봉)</span>: +0점</li><li class='sig-no'>✘ 시가 돌파<span class='muted'>(5분봉)</span>: +0점</li><li class='sig-no'>✘ 정배열(5/10/20/50/60/100/200일선)<span class='muted'>(일봉)</span>: +0점</li><li class='sig-no'>✘ 전고점 돌파(60/120/200일)<span class='muted'>(일봉)</span>: +0점</li><li class='sig-no'>✘ 역사적(250거래일) 신고가 돌파<span class='muted'>(일봉)</span>: +0점</li><li class='sig-no'>✘ 골든크로스(20→60일선)+거래량2배<span class='muted'>(일봉)</span>: +0점</li><li class='sig-yes'>✔ 인접 저항대 근접(감점)<span class='muted'>(주봉/월봉)</span>: -4점</li><li class='sig-no'>✘ 인접 지지대 근접<span class='muted'>(주봉/월봉)</span>: +0점</li><li class='sig-no'>✘ 섹터 방향<span class='muted'>(실시간(사후재계산 불가))</span>: +0점</li><li class='sig-yes'>✔ 손익비 가산점<span class='muted'>(일봉+주봉/월봉 종합)</span>: +10점</li><li class='sig-no'>✘ 장기이평선(60/100/200일선) 돌파<span class='muted'>(일봉)</span>: +0점</li><li class='sig-no'>✘ 갭하락 반등 정배열 전환<span class='muted'>(?)</span>: +0점</li></ul>
+        <div class="muted" style="margin-top:8px;">합산 점수: <b>6</b> · 체제: <b>A</b></div></div>
+        <div class="rrbox">
+          <table class="mas">
+            <tr><td>진입가</td><td>228,500</td></tr>
+            <tr><td>손절가</td><td>228,225</td></tr>
+            <tr><td>저항가(사후재계산)</td><td>229,400</td></tr>
+            <tr><td>손익비</td><td>3.27배</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-head"><h3>LS <span class="code">006260</span></h3>
+      <span class="muted">매수 12:47 · 매도 12:55</span></div>
+      
+      <table class="trades" style="margin:-2px 0 10px;">
+        <thead><tr><th>구분</th><th>일시</th><th>사유</th><th>단가</th><th>수량</th><th>금액</th></tr></thead>
+        <tbody><tr><td><span class='muted'>매수</span></td><td>12-10 12:47</td><td>재매수</td><td>228,500</td><td>52</td><td>11,882,000</td></tr><tr><td><span class='bad'>매도</span></td><td>12-10 12:55</td><td>손절선 이탈(전량매도)(진입시 돌파기준가 227,282원)</td><td>227,000</td><td>52</td><td>11,804,000</td></tr></tbody>
+      </table>
+      <div class="two-col">
+        <div class="sigbox"><ul><li class='sig-no'>✘ 전일종가 돌파<span class='muted'>(5분봉)</span>: +0점</li><li class='sig-no'>✘ 시가 돌파<span class='muted'>(5분봉)</span>: +0점</li><li class='sig-no'>✘ 정배열(5/10/20/50/60/100/200일선)<span class='muted'>(일봉)</span>: +0점</li><li class='sig-no'>✘ 전고점 돌파(60/120/200일)<span class='muted'>(일봉)</span>: +0점</li><li class='sig-no'>✘ 역사적(250거래일) 신고가 돌파<span class='muted'>(일봉)</span>: +0점</li><li class='sig-no'>✘ 골든크로스(20→60일선)+거래량2배<span class='muted'>(일봉)</span>: +0점</li><li class='sig-yes'>✔ 인접 저항대 근접(감점)<span class='muted'>(주봉/월봉)</span>: -4점</li><li class='sig-no'>✘ 인접 지지대 근접<span class='muted'>(주봉/월봉)</span>: +0점</li><li class='sig-no'>✘ 섹터 방향<span class='muted'>(실시간(사후재계산 불가))</span>: +0점</li><li class='sig-yes'>✔ 손익비 가산점<span class='muted'>(일봉+주봉/월봉 종합)</span>: +10점</li><li class='sig-no'>✘ 장기이평선(60/100/200일선) 돌파<span class='muted'>(일봉)</span>: +0점</li><li class='sig-no'>✘ 갭하락 반등 정배열 전환<span class='muted'>(?)</span>: +0점</li></ul>
+        <div class="muted" style="margin-top:8px;">합산 점수: <b>6</b> · 체제: <b>A</b></div></div>
+        <div class="rrbox">
+          <table class="mas">
+            <tr><td>진입가</td><td>228,500</td></tr>
+            <tr><td>손절가</td><td>228,425</td></tr>
+            <tr><td>저항가(사후재계산)</td><td>229,400</td></tr>
+            <tr><td>손익비</td><td>12.00배</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-head"><h3>HD현대 <span class="code">267250</span></h3>
+      <span class="muted">매수 13:52 · 매도 15:15</span></div>
+      
+      <table class="trades" style="margin:-2px 0 10px;">
+        <thead><tr><th>구분</th><th>일시</th><th>사유</th><th>단가</th><th>수량</th><th>금액</th></tr></thead>
+        <tbody><tr><td><span class='muted'>매수</span></td><td>12-10 13:52</td><td>재매수</td><td>158,400</td><td>75</td><td>11,880,000</td></tr><tr><td><span class='bad'>매도</span></td><td>12-10 15:15</td><td>5분봉 20기간선 추세이탈(전량매도)(5분봉 20기간선 159,140원)</td><td>159,100</td><td>75</td><td>11,932,500</td></tr></tbody>
+      </table>
+      <div class="two-col">
+        <div class="sigbox"><ul><li class='sig-no'>✘ 전일종가 돌파<span class='muted'>(5분봉)</span>: +0점</li><li class='sig-no'>✘ 시가 돌파<span class='muted'>(5분봉)</span>: +0점</li><li class='sig-no'>✘ 정배열(5/10/20/50/60/100/200일선)<span class='muted'>(일봉)</span>: +0점</li><li class='sig-no'>✘ 전고점 돌파(60/120/200일)<span class='muted'>(일봉)</span>: +0점</li><li class='sig-no'>✘ 역사적(250거래일) 신고가 돌파<span class='muted'>(일봉)</span>: +0점</li><li class='sig-no'>✘ 골든크로스(20→60일선)+거래량2배<span class='muted'>(일봉)</span>: +0점</li><li class='sig-yes'>✔ 인접 저항대 근접(감점)<span class='muted'>(주봉/월봉)</span>: -6점</li><li class='sig-no'>✘ 인접 지지대 근접<span class='muted'>(주봉/월봉)</span>: +0점</li><li class='sig-no'>✘ 섹터 방향<span class='muted'>(실시간(사후재계산 불가))</span>: +0점</li><li class='sig-yes'>✔ 손익비 가산점<span class='muted'>(일봉+주봉/월봉 종합)</span>: +7점</li><li class='sig-no'>✘ 장기이평선(60/100/200일선) 돌파<span class='muted'>(일봉)</span>: +0점</li><li class='sig-yes'>✔ 갭하락 반등 정배열 전환<span class='muted'>(?)</span>: +10점</li></ul>
+        <div class="muted" style="margin-top:8px;">합산 점수: <b>11</b> · 체제: <b>A</b></div></div>
+        <div class="rrbox">
+          <table class="mas">
+            <tr><td>진입가</td><td>158,400</td></tr>
+            <tr><td>손절가</td><td>157,692</td></tr>
+            <tr><td>저항가(사후재계산)</td><td>160,000</td></tr>
+            <tr><td>손익비</td><td>2.26배</td></tr>
+          </table>
+        </div>
+      </div>
+    </div></div>
+  
+  <h2 class="section">스윙 포지션 현황 (보유중 5건)</h2>
+  <div class="muted small" style="margin:-4px 0 8px;">손절가는 과거에 어느 후보를 뚫고
+  래칫됐는지 기록이 안 남아 사유 표시 불가(최종 숫자만 보존) · 목표가는 지금 시점
+  재계산이라 괄호 안에 근거(스윙 고점/N일 이평선/라운드피겨) 표시</div>
+  <table class="trades">
+    <thead><tr><th>종목</th><th>진입일</th><th>보유일수</th><th>진입가</th>
+    <th>손절가(현재)</th><th>목표가(다음 후보)</th><th>단계</th><th>잔여수량</th></tr></thead>
+    <tbody><tr><td>HMM<span class='code'> 011200</span></td><td>2026-11-23</td><td>18일째</td><td>21,700</td><td>22,720</td><td>26,000 (스윙 고점)</td><td>후보 탐색중(스윙하이/장기이평선/라운드피겨)</td><td>552</td></tr><tr><td>메리츠금융지주<span class='code'> 138040</span></td><td>2026-11-23</td><td>18일째</td><td>121,900</td><td>126,305</td><td>139,200 (스윙 고점)</td><td>후보 탐색중(스윙하이/장기이평선/라운드피겨)</td><td>49</td></tr><tr><td>아모레퍼시픽<span class='code'> 090430</span></td><td>2026-11-23</td><td>18일째</td><td>138,600</td><td>139,120</td><td>152,800 (스윙 고점)</td><td>후보 탐색중(스윙하이/장기이평선/라운드피겨)</td><td>31</td></tr><tr><td>대한항공<span class='code'> 003490</span></td><td>2026-12-02</td><td>9일째</td><td>30,725</td><td>31,275</td><td>32,950 (스윙 고점)</td><td>후보 탐색중(스윙하이/장기이평선/라운드피겨)</td><td>390</td></tr><tr><td>GS건설<span class='code'> 006360</span></td><td>2026-12-08</td><td>3일째</td><td>31,900</td><td>30,618</td><td>50,000 (라운드피겨(호가단위 경계))</td><td>후보 탐색중(스윙하이/장기이평선/라운드피겨)</td><td>376</td></tr></tbody>
+  </table>
+  <h2 class='section'>재매수 현황 (오늘 3건 / 하루 한도 3건)</h2><table class='trades'><thead><tr><th>종목</th><th>구분</th><th>진입</th><th>진입가</th><th>청산가</th><th>수익률</th></tr></thead><tbody><tr><td>LS (006260)</td><td>본매수</td><td>11:57</td><td>228,500</td><td>228,000</td><td><span class='bad'>-0.22%</span></td></tr><tr><td>LS (006260)</td><td>재매수</td><td>12:47</td><td>228,500</td><td>227,000</td><td><span class='bad'>-0.66%</span></td></tr><tr><td>하나금융지주 (086790)</td><td>본매수</td><td>10:22</td><td>126,400</td><td>125,800</td><td><span class='bad'>-0.47%</span></td></tr><tr><td>하나금융지주 (086790)</td><td>재매수</td><td>11:52</td><td>126,300</td><td>125,700</td><td><span class='bad'>-0.48%</span></td></tr><tr><td>HD현대 (267250)</td><td>본매수</td><td>11:47</td><td>157,800</td><td>157,250</td><td><span class='bad'>-0.35%</span></td></tr><tr><td>HD현대 (267250)</td><td>재매수</td><td>13:52</td><td>158,400</td><td>159,100</td><td><span class='good'>+0.44%</span></td></tr></tbody></table><h3 class='sub'>특수 케이스: 같은 종목 2회 이상 재매수</h3><p class='muted'>해당 없음</p><h3 class='sub'>한도 초과로 기록만 한 신호</h3><div class='muted small'>모든 매수 조건을 통과했지만 하루 한도 때문에 안 산 신호. 수익률은 첫 관측가 기준 마지막 정규장 5분봉 종가</div><table class='trades'><thead><tr><th>종목</th><th>첫 관측</th><th>가격</th><th>+1% 도달</th><th>장마감 수익률</th></tr></thead><tbody><tr><td>LS (006260)</td><td>13:40</td><td>229,500</td><td>O</td><td><span class='good'>+0.65%</span></td></tr></tbody></table>
+  <div class='muted small' style='margin:8px 0 0;'>섹터 방향 확인 - 장마감 수익률은 첫 관측가 기준 마지막 정규장 5분봉 종가</div><h2 class='section'>섹터 나쁨으로 감점된 돌파 (12건)</h2><table class='trades'><thead><tr><th>종목</th><th>첫 관측</th><th>섹터</th><th>섹터점수</th><th>좋음 비율</th><th>+1% 도달</th><th>장마감 수익률</th><th>매수 여부</th></tr></thead><tbody><tr><td>셀트리온 (068270)</td><td>10:11</td><td>바이오/제약</td><td>-5</td><td>14%</td><td>X</td><td><span class='bad'>-0.22%</span></td><td>손익비 미달</td></tr><tr><td>하나금융지주 (086790)</td><td>10:20</td><td>금융</td><td>-5</td><td>8%</td><td>X</td><td><span class='bad'>-0.71%</span></td><td>매수</td></tr><tr><td>KB금융 (105560)</td><td>10:21</td><td>금융</td><td>-5</td><td>8%</td><td>X</td><td><span class='bad'>-0.26%</span></td><td>매수</td></tr><tr><td>삼성바이오로직스 (207940)</td><td>10:25</td><td>바이오/제약</td><td>-5</td><td>29%</td><td>O</td><td><span class='good'>+0.90%</span></td><td>손익비 미달</td></tr><tr><td>신한지주 (055550)</td><td>10:31</td><td>금융</td><td>-5</td><td>15%</td><td>X</td><td><span class='good'>+0.22%</span></td><td>매수</td></tr><tr><td>한국금융지주 (071050)</td><td>11:02</td><td>금융</td><td>-5</td><td>15%</td><td>O</td><td><span class='good'>+1.71%</span></td><td>손익비 미달</td></tr><tr><td>한화에어로스페이스 (012450)</td><td>11:16</td><td>방산</td><td>-5</td><td>17%</td><td>X</td><td><span class='bad'>-0.55%</span></td><td>손익비 미달</td></tr><tr><td>현대차 (005380)</td><td>11:26</td><td>자동차/부품</td><td>-5</td><td>17%</td><td>X</td><td><span class='bad'>-0.54%</span></td><td>손익비 미달</td></tr><tr><td>리노공업 (058470)</td><td>11:36</td><td>반도체</td><td>-5</td><td>11%</td><td>O</td><td><span class='bad'>-0.73%</span></td><td>손익비 미달</td></tr><tr><td>삼양식품 (003230)</td><td>13:10</td><td>음식료</td><td>-5</td><td>14%</td><td>X</td><td><span class='bad'>-0.24%</span></td><td>손익비 미달</td></tr><tr><td>GS (078930)</td><td>13:36</td><td>지주사</td><td>-5</td><td>12%</td><td>O</td><td><span class='good'>+0.84%</span></td><td>관측 전용(12시 이후)</td></tr><tr><td>LS (006260)</td><td>13:40</td><td>지주사</td><td>-5</td><td>12%</td><td>O</td><td><span class='good'>+0.65%</span></td><td>재매수 한도 초과(기록만)</td></tr></tbody></table><h2 class='section'>섹터 좋음 가산점 돌파 (9건)</h2><table class='trades'><thead><tr><th>종목</th><th>첫 관측</th><th>섹터</th><th>섹터점수</th><th>좋음 비율</th><th>+1% 도달</th><th>장마감 수익률</th><th>매수 여부</th></tr></thead><tbody><tr><td>NC (036570)</td><td>09:22</td><td>게임</td><td>+5</td><td>67%</td><td>O</td><td><span class='good'>+0.11%</span></td><td>손익비 미달</td></tr><tr><td>펄어비스 (263750)</td><td>09:26</td><td>게임</td><td>+5</td><td>100%</td><td>O</td><td><span class='bad'>-3.96%</span></td><td>손익비 미달</td></tr><tr><td>대주전자재료 (078600)</td><td>09:27</td><td>2차전지</td><td>+5</td><td>89%</td><td>X</td><td><span class='bad'>-3.02%</span></td><td>손익비 미달</td></tr><tr><td>삼성에스디에스 (018260)</td><td>09:35</td><td>인터넷/플랫폼/IT서비스</td><td>+5</td><td>60%</td><td>O</td><td><span class='good'>+0.51%</span></td><td>손익비 미달</td></tr><tr><td>현대차 (005380)</td><td>11:41</td><td>자동차/부품</td><td>+5</td><td>67%</td><td>X</td><td><span class='bad'>-0.71%</span></td><td>손익비 미달</td></tr><tr><td>LS (006260)</td><td>11:56</td><td>지주사</td><td>+5</td><td>62%</td><td>O</td><td><span class='good'>+1.09%</span></td><td>매수</td></tr><tr><td>카카오 (035720)</td><td>13:22</td><td>인터넷/플랫폼/IT서비스</td><td>+5</td><td>60%</td><td>X</td><td><span class='good'>+0.63%</span></td><td>손익비 미달</td></tr><tr><td>LIG디펜스앤에어로스페이스 (079550)</td><td>13:36</td><td>방산</td><td>+5</td><td>67%</td><td>X</td><td><span class='good'>+0.35%</span></td><td>손익비 미달</td></tr><tr><td>에스엘 (005850)</td><td>13:46</td><td>자동차/부품</td><td>+5</td><td>83%</td><td>X</td><td><span class='good'>+0.64%</span></td><td>손익비 미달</td></tr></tbody></table>
+</div>
+</body>
+</html>
